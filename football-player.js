@@ -3,12 +3,12 @@ const geometryCache=new WeakMap();
 export function createFootballPlayer(THREE, {jersey=0x234fa9, helmet=0xdce4ef, pants=0xd5d9df, skin=0x9c684a, number=12,lineman=false}={}) {
  const root=new THREE.Group(), mat=(color,metalness=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness:metalness?.32:.78});
  const j=mat(jersey),h=mat(helmet,.35),p=mat(pants),s=mat(skin),dark=mat(0x17212d),white=mat(0xffffff),steel=mat(0x8e9ba8,.65);
- let geo=geometryCache.get(THREE);if(!geo){geo={sphere:new THREE.SphereGeometry(1,24,18),cylinder:new THREE.CylinderGeometry(1,1,1,10)};geometryCache.set(THREE,geo)}
+ if(typeof document!=='undefined'){const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d');c.fillStyle='#bcbcbc';c.fillRect(0,0,128,128);for(let y=0;y<128;y+=4)for(let x=0;x<128;x+=4){c.fillStyle=(x+y)%8?'#dadada':'#999999';c.fillRect(x,y,2,2)}const weave=new THREE.CanvasTexture(cv);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(4,4);j.bumpMap=weave;j.bumpScale=.018;p.bumpMap=weave;p.bumpScale=.012;h.roughness=.28;}let geo=geometryCache.get(THREE);if(!geo){geo={sphere:new THREE.SphereGeometry(1,24,18),cylinder:new THREE.CylinderGeometry(1,1,1,10)};geometryCache.set(THREE,geo)}
  function ell(parent,m,x,y,z,a,b,c){const o=new THREE.Mesh(geo.sphere,m);o.scale.set(a,b,c);o.position.set(x,y,z);parent.add(o);return o}
  function bar(parent,m,a,b,r){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const o=new THREE.Mesh(geo.cylinder,m);o.scale.set(r,v.length(),r);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());parent.add(o);return o}
  function joint(parent,x,y,z){const o=new THREE.Group();o.position.set(x,y,z);parent.add(o);return o}
  const body=joint(root,0,1.03,0);
- ell(body,p,0,0,0,.25,.19,.18);ell(body,j,0,.25,0,.27,.32,.19);ell(body,j,0,.43,0,.32,.25,.22);ell(body,j,0,.49,-.045,.34,.19,.19);ell(body,dark,0,.65,0,.13,.045,.115);
+ ell(body,p,0,0,0,.25,.19,.18);ell(body,j,0,.25,0,.27,.32,.19);ell(body,j,0,.43,0,.32,.25,.22);ell(body,j,0,.49,-.045,.34,.19,.19);ell(body,dark,0,.65,0,.13,.045,.115);ell(body,p,0,-.07,.15,.21,.035,.055);ell(body,j,0,.15,-.17,.22,.18,.035);
  for(const side of [-1,1]){ell(body,j,side*.32,.49,0,.19,.15,.23);ell(body,white,side*.435,.48,0,.035,.065,.205);ell(body,dark,side*.36,.38,-.015,.13,.035,.19)}
  ell(body,s,0,.67,0,.105,.12,.1);const head=joint(body,0,.67,0);root.userData.head=head;
  ell(head,h,0,.19,0,.19,.23,.21);ell(head,h,0,.08,-.08,.17,.10,.15);ell(head,white,0,.19,0,.035,.235,.215);for(const side of [-1,1])ell(head,dark,side*.18,.13,0,.017,.045,.045);
