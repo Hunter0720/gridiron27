@@ -8,10 +8,11 @@ export function createFootballPlayer(THREE, {jersey=0x234fa9, helmet=0xdce4ef, p
  const body=joint(root,0,1.03,0);
  ell(body,p,0,0,0,.25,.19,.17);ell(body,j,0,.32,0,.34,.36,.21);
  for(const side of [-1,1])ell(body,j,side*.33,.53,0,.19,.17,.22);
- ell(body,s,0,.67,0,.105,.12,.1);ell(body,h,0,.86,0,.19,.23,.21);
- ell(body,dark,0,.83,.15,.155,.11,.09);ell(body,s,0,.78,.19,.11,.075,.06);
- for(const y of [.75,.81])bar(body,steel,[-.15,y,.23],[.15,y,.23],.013);
- for(const x of [-.14,.14])bar(body,steel,[x,.9,.12],[x,.74,.23],.013);
+ ell(body,s,0,.67,0,.105,.12,.1);const head=joint(body,0,.67,0);root.userData.head=head;
+ ell(head,h,0,.19,0,.19,.23,.21);
+ ell(head,dark,0,.16,.15,.155,.11,.09);ell(head,s,0,.11,.19,.11,.075,.06);
+ for(const y of [.08,.14])bar(head,steel,[-.15,y,.23],[.15,y,.23],.013);
+ for(const x of [-.14,.14])bar(head,steel,[x,.23,.12],[x,.07,.23],.013);
  const arms=[],legs=[];
  for(const side of [-1,1]){
  const arm=joint(body,side*.37,.48,0);ell(arm,j,0,-.13,0,.105,.17,.11);const elbow=joint(arm,0,-.27,0);ell(elbow,s,0,-.12,0,.075,.15,.075);ell(elbow,white,0,-.25,0,.085,.10,.08);arms.push({arm,elbow});
