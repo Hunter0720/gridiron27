@@ -31,7 +31,7 @@ function tick(now){let dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;if(
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {createFootballPlayer} from './football-player.js?v=nextgen-2';
+import {createFootballPlayer} from './football-player.js?v=athletic-3';
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.domElement.style.cssText='position:fixed;pointer-events:none;z-index:2';document.body.append(renderer.domElement);
 const scene=new THREE.Scene();const sky=document.createElement('canvas');sky.width=16;sky.height=256;const sk=sky.getContext('2d'),sg=sk.createLinearGradient(0,0,0,256);sg.addColorStop(0,'#275887');sg.addColorStop(.55,'#83b4d7');sg.addColorStop(1,'#dce7e7');sk.fillStyle=sg;sk.fillRect(0,0,16,256);const skyTex=new THREE.CanvasTexture(sky);skyTex.colorSpace=THREE.SRGBColorSpace;scene.background=skyTex;scene.fog=new THREE.Fog(0xb2c9d6,115,245);
